@@ -100,7 +100,13 @@ export default function EventsPage() {
   ];
 
   const filteredEvents =
-    filter === 'all' ? events : events.filter(e => e.status === filter);
+    filter === 'all'
+      ? events
+      : events.filter(event =>
+          filter === 'registration'
+            ? event.isRegistrationOpen
+            : event.status === filter
+        );
 
   return (
     <div className="min-h-screen bg-white dark:bg-neutral-950">
