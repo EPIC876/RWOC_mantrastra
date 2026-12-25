@@ -99,14 +99,11 @@ export default function EventsPage() {
     { value: 'completed', label: 'Completed' },
   ];
 
-  const filteredEvents =
-    filter === 'all'
-      ? events
-      : events.filter(event =>
-          filter === 'registration'
-            ? event.isRegistrationOpen
-            : event.status === filter
-        );
+  const filteredEvents = events.filter(event => {
+    if (filter === 'all') return true;
+    if (filter === 'registration') return event.isRegistrationOpen;
+    return event.status === filter;
+  });
 
   return (
     <div className="min-h-screen bg-white dark:bg-neutral-950">
