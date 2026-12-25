@@ -26,6 +26,7 @@ import {
   CardTitle,
 } from '../../components/ui/card';
 import { eventsApi } from '../../lib/events';
+import EventBanner from '../../components/EventBanner';
 
 const statusConfig = {
   draft: { label: 'Coming Soon', color: 'bg-slate-600', icon: Clock },
@@ -189,7 +190,11 @@ export default function EventsPage() {
                   >
                     <Link href={`/events/${event.slug}`}>
                       <Card className="group h-full hover:border-cyan-600 dark:hover:border-cyan-400 hover:shadow-lg transition-all cursor-pointer">
-                        <img src={event.banner || "/event-banner.jpg"} alt={event.title} className="w-full h-36 object-cover" />
+                        <EventBanner
+                          src={event.banner}
+                          title={event.title}
+                          className="w-full h-36 object-cover"
+                        />
                         <CardHeader>
                           <div className="flex items-start justify-between mb-2">
                             <span
