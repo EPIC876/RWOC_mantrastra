@@ -10,6 +10,8 @@ export default function EventBanner({ src, title, className = '' }) {
   }, [src]);
 
   if (!src || failed) {
+    const bannerTitle = title ? `${title} banner` : 'Event banner';
+
     return (
       <div
         role="img"
@@ -19,7 +21,7 @@ export default function EventBanner({ src, title, className = '' }) {
         <div className="px-4">
           <div className="mb-2 text-2xl" aria-hidden="true">◉</div>
           <p className="text-sm font-medium text-white">
-            {title ? `${title} banner` : 'Event banner'}
+            {bannerTitle}
           </p>
           <p className="mt-1 text-xs text-neutral-300">No banner available</p>
         </div>
